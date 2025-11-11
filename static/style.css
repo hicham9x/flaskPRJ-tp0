@@ -1,0 +1,15 @@
+body{
+    font-family:sans-serif;
+}
+
+h1{
+    font-family:sans-serif;
+    color: brown;
+    margin: 0 auto;
+}
+
+p{
+    font-family:sans-serif;
+    color: black;
+    margin: 5 auto;
+}

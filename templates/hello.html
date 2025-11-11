@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Salut{% endblock %}
+
+{% block content %}
+
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Bonjour Flask</title>
+  </head>
+  <body>
+
+
+
+  <h1>Bonjour {{ prenom }} 👋</h1>
+
+
+
+  <p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p>
+
+  <h2>À voir aujourd'hui :</h2>
+  <ul>
+    {% for c in cours %}
+      <li>{{ c }}</li>
+    {% endfor %}
+  </ul>
+ <a href="{{url_for('bonjour', name=prenom)}}">click here</a>
+
+  {% if cours|length == 0 %}
+    <em>Rien au programme…</em>
+  {% else %}
+    <p>Il y a {{ cours|length }} élément(s) au programme.</p>
+  {% endif %}
+  {% if aujourdhui %}
+  <p>Nous sommes le {{ aujourdhui.strftime("%d/%m/%Y") }}.</p>
+{% endif %}
+
+<form action="/submit" method="POST">
+                    <label>Name:</label>
+                    <input type="text" name="name" required>
+                    <br><br>
+                    <label>Email:</label>
+                    <input type="email" name="email" required>
+                    <br><br>
+                    <button type="submit">Submit</button>
+                </form>
+</body>
+</html>
+
+{% endblock %}

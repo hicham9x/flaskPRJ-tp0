@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}Mon site Flask{% endblock %}</title>
+  </head>
+  <body>
+    <header><a href="/">Accueil</a></header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
